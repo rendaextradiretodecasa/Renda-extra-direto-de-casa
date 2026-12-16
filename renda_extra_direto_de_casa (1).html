@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Renda Extra Direto de Casa</title>
+<style>
+:root{--green:#173d32;--mint:#e7f0e8;--gold:#d6b978;--ink:#20312a;--muted:#66736d;--bg:#f7f8f5}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:var(--green);color:white;padding:48px 20px 42px;text-align:center}
+.logo{font-size:13px;letter-spacing:3px;color:#d9e8d9;font-weight:bold}
+h1{font-size:clamp(30px,6vw,48px);line-height:1.1;margin:12px 0}
+header p{max-width:620px;margin:0 auto;color:#e5eee7}
+main{max-width:1080px;margin:34px auto;padding:0 18px}
+.intro{text-align:center;margin-bottom:28px}.intro h2{margin-bottom:5px}.intro p{color:var(--muted);margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:18px}
+.card{background:white;border:1px solid #e3e8e2;border-radius:16px;padding:22px;box-shadow:0 5px 18px #20312a0a;display:flex;flex-direction:column}
+.tag{font-size:12px;color:var(--green);font-weight:bold;text-transform:uppercase;letter-spacing:1px}
+.card h3{margin:9px 0 7px;font-size:19px}.card p{color:var(--muted);font-size:14px;margin:0 0 18px;flex:1}
+.price{font-size:26px;font-weight:bold;color:var(--green);margin:0 0 14px}
+button{border:0;border-radius:10px;padding:13px 16px;background:var(--green);color:white;font-weight:bold;font-size:15px;cursor:pointer}
+button:hover{background:#245b49}.notice{margin:28px 0;background:var(--mint);border-radius:14px;padding:18px;color:#29483b;font-size:14px}
+#checkout{display:none;background:white;border:1px solid #dce5dc;border-radius:16px;padding:22px;margin:22px 0}
+#checkout h2{margin-top:0}#selected{font-weight:bold;color:var(--green)}
+footer{text-align:center;padding:28px 16px;color:var(--muted);font-size:13px}
+.small{font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">LOJA DE MATERIAIS DIGITAIS</div>
+  <h1>Renda Extra<br>Direto de Casa</h1>
+  <p>Conteúdos digitais para conhecer oportunidades, desenvolver habilidades e organizar melhor seu dinheiro.</p>
+</header>
+<main>
+  <section class="intro">
+    <h2>Escolha seu material</h2>
+    <p>Selecione um produto ou um pacote para ver sua escolha.</p>
+  </section>
+  <section class="grid" aria-label="Produtos">
+    <article class="card"><span class="tag">Material digital</span><h3>Guia de Renda Extra pelo Celular</h3><p>Descubra novas maneiras de buscar uma renda extra usando seu celular. Conheça oportunidades para começar de casa, mesmo sem experiência.</p><div class="price">R$ 15,90</div><button onclick="choose('Guia de Renda Extra pelo Celular','15,90')">Escolher produto</button></article>
+    <article class="card"><span class="tag">Material digital</span><h3>Planilha Financeira</h3><p>Aprenda a organizar seu dinheiro, controlar seus gastos e planejar melhor sua vida financeira.</p><div class="price">R$ 14,90</div><button onclick="choose('Planilha Financeira','14,90')">Escolher produto</button></article>
+    <article class="card"><span class="tag">Material digital</span><h3>E-book de Trabalhos em Casa</h3><p>Conheça possibilidades de trabalho em casa e descubra como dar os primeiros passos para conquistar sua independência financeira.</p><div class="price">R$ 29,90</div><button onclick="choose('E-book de Trabalhos em Casa','29,90')">Escolher produto</button></article>
+    <article class="card"><span class="tag">Pacote</span><h3>Pacote Comece em Casa</h3><p>Materiais para conhecer oportunidades de renda extra e organizar seus primeiros passos.</p><div class="price">R$ 39,90</div><button onclick="choose('Pacote Comece em Casa','39,90')">Escolher pacote</button></article>
+    <article class="card"><span class="tag">Pacote</span><h3>Pacote Completo</h3><p>Conteúdos para descobrir oportunidades, desenvolver conhecimentos e cuidar melhor do seu dinheiro.</p><div class="price">R$ 59,90</div><button onclick="choose('Pacote Completo','59,90')">Escolher pacote</button></article>
+    <article class="card"><span class="tag">Pacote especial</span><h3>Pacote Premium</h3><p>Um conjunto de materiais digitais para ampliar seus conhecimentos e conhecer novas possibilidades de renda.</p><div class="price">R$ 79,90</div><button onclick="choose('Pacote Premium','79,90')">Escolher pacote</button></article>
+  </section>
+  <section id="checkout" aria-live="polite">
+    <h2>Sua escolha</h2>
+    <p id="selected"></p>
+    <p>Valor: <strong id="value"></strong></p>
+    <p class="small">Esta é uma demonstração da loja. O pagamento Pix ainda não está conectado e nenhum pagamento será realizado por este botão.</p>
+    <button onclick="alert('Para ativar o Pix, conecte a loja a um provedor de pagamento e configure a confirmação do pedido com um responsável adulto.')">Configurar pagamento Pix</button>
+  </section>
+  <div class="notice"><strong>Compra segura e transparente:</strong> informe claramente o que cada arquivo contém, entregue somente materiais prontos e não prometa ganhos garantidos. O Pix deverá ser integrado a um provedor de pagamentos para confirmar automaticamente cada compra.</div>
+</main>
+<footer>Renda Extra Direto de Casa · Materiais digitais</footer>
+<script>
+function choose(name,price){
+ document.getElementById('selected').textContent=name;
+ document.getElementById('value').textContent='R$ '+price;
+ const box=document.getElementById('checkout');box.style.display='block';box.scrollIntoView({behavior:'smooth',block:'center'});
+}
+</script>
+</body>
+</html>
