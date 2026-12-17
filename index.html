@@ -49,8 +49,9 @@ footer{text-align:center;padding:28px 16px;color:var(--muted);font-size:13px}
     <h2>Sua escolha</h2>
     <p id="selected"></p>
     <p>Valor: <strong id="value"></strong></p>
-    <p class="small">Esta é uma demonstração da loja. O pagamento Pix ainda não está conectado e nenhum pagamento será realizado por este botão.</p>
-    <button onclick="alert('Para ativar o Pix, conecte a loja a um provedor de pagamento e configure a confirmação do pedido com um responsável adulto.')">Configurar pagamento Pix</button>
+    <p>Pix Copia e Cola:</p>
+<textarea id="pix" readonly style="width:100%;height:100px;"></textarea>
+<button onclick="navigator.clipboard.writeText(document.getElementById('pix').value)">Copiar Pix</button>
   </section>
   <div class="notice"><strong>Compra segura e transparente:</strong> informe claramente o que cada arquivo contém, entregue somente materiais prontos e não prometa ganhos garantidos. O Pix deverá ser integrado a um provedor de pagamentos para confirmar automaticamente cada compra.</div>
 </main>
