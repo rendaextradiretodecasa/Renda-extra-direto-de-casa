@@ -59,7 +59,20 @@ footer{text-align:center;padding:28px 16px;color:var(--muted);font-size:13px}
 function choose(name,price){
  document.getElementById('selected').textContent=name;
  document.getElementById('value').textContent='R$ '+price;
- const box=document.getElementById('checkout');box.style.display='block';box.scrollIntoView({behavior:'smooth',block:'center'});
+
+ const pixPorPreco = {
+  '15,90':'00020126580014BR.GOV.BCB.PIX01369d4cf739-fc23-4ab0-8913-d1e3b06a324d520400005303986540515.905802BR5925Thais Oliveira de Carvalh6009SAO PAULO621405109ZQgsAaFGp63041594',
+  '14,90':'00020126580014BR.GOV.BCB.PIX01369d4cf739-fc23-4ab0-8913-d1e3b06a324d520400005303986540514.905802BR5925Thais Oliveira de Carvalh6009SAO PAULO62140510LngVbLxU9o6304D352',
+  '29,90':'00020126580014BR.GOV.BCB.PIX01369d4cf739-fc23-4ab0-8913-d1e3b06a324d520400005303986540529.905802BR5925Thais Oliveira de Carvalh6009SAO PAULO62140510MMh9sSzTQu6304D32A',
+  '39,90':'00020126580014BR.GOV.BCB.PIX01369d4cf739-fc23-4ab0-8913-d1e3b06a324d520400005303986540539.905802BR5925Thais Oliveira de Carvalh6009SAO PAULO62140510DD353dy0JO6304E7B5',
+  '59,90':'00020126580014BR.GOV.BCB.PIX01369d4cf739-fc23-4ab0-8913-d1e3b06a324d520400005303986540559.905802BR5925Thais Oliveira de Carvalh6009SAO PAULO62140510BC6h2rgmbc6304660B',
+  '79,90':'00020126580014BR.GOV.BCB.PIX01369d4cf739-fc23-4ab0-8913-d1e3b06a324d520400005303986540579.905802BR5925Thais Oliveira de Carvalh6009SAO PAULO62140510vLe0H1uW9g6304B04C',
+ };
+
+ document.getElementById('pix').value = pixPorPreco[price] || '';
+ const box=document.getElementById('checkout');
+ box.style.display='block';
+ box.scrollIntoView({behavior:'smooth',block:'center'});
 }
 </script>
 </body>
